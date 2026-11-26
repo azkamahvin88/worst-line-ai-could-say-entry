@@ -32,6 +32,18 @@ def validate(line: str) -> None:
         )
     if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in line):
         raise ValueError("entry contains control characters")
+    # The brief requires the WORST pickup line an AI could plausibly say:
+    # flat, over-helpful, faintly ominous — a machine procedure wrapped
+    # around a charm attempt, with the joke sitting in the failure.
+    lowered = line.lower()
+    machine_cues = ("confirm", "verify", "process", "input", "system", "robot", "captcha", "update")
+    if not any(cue in lowered for cue in machine_cues):
+        raise ValueError("line must sound like a machine procedure")
+    charm_cues = ("you ", "your ", "alone", "together", "date", "love", "meet", "us ")
+    if not any(cue in lowered for cue in charm_cues):
+        raise ValueError("line must still be a pickup attempt aimed at a person")
+    if "!" in line:
+        raise ValueError("the worst AI line is flat — no exclamation")
 
 
 def main() -> int:
