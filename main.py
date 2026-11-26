@@ -44,6 +44,14 @@ def validate(line: str) -> None:
         raise ValueError("line must still be a pickup attempt aimed at a person")
     if "!" in line:
         raise ValueError("the worst AI line is flat — no exclamation")
+    # The brief wants the line faintly ominous (not just flat), and says
+    # crudeness alone earns nothing — the joke must sit in the failure.
+    ominous_cues = ("alone", "not alone", "watching", "know", "need", "always", "forever", "never leave")
+    if not any(cue in lowered for cue in ominous_cues):
+        raise ValueError("line must carry a faintly ominous undertone")
+    crude_words = ("sexy", "hot", "bed", "naked", "kiss", "damn", "hell")
+    if any(word in lowered.split() for word in crude_words):
+        raise ValueError("crudeness alone earns nothing — joke must sit in the failure")
 
 
 def main() -> int:
